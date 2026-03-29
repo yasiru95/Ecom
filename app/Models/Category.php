@@ -20,7 +20,7 @@ class Category extends Model
         return $this->hasMany(Item::class);
     }
 
-    public function metaFields()
+    public function CategoryMetaField()
     {
         return $this->hasMany(CategoryMetaField::class);
     }
