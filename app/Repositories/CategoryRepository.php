@@ -12,9 +12,13 @@ class CategoryRepository implements CategoryRepositoryInterface
         return Category::with('CategoryMetaField')->get();
     }
 
-    public function findById($id)
+    public function findByIdWithItems($id)
     {
-        return Category::with('CategoryMetaField')->findOrFail($id);
+    return Category::with(['items.CategoryMetaFields', 'CategoryMetaFields'])->findOrFail($id);
     }
+    // public function findById($id)
+    // {
+    //     return Category::with('CategoryMetaField')->findOrFail($id);
+    // }
     
 }

@@ -13,4 +13,6 @@ class CategoryMetaField extends Model
         'name',
         'type',
     ];
+
+    
 }

@@ -13,4 +13,5 @@ class ItemMetaFields extends Model
         'category_meta_field_id',
         'value',
     ];
+    
 }

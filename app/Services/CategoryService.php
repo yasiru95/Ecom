@@ -15,9 +15,13 @@ class CategoryService
     {
         return $this->repo->getAll_with_CategoryMetaField();
     }
-
-    public function getCategoryById($id)
+    public function findByIdWithItems($id)
     {
-        return $this->repo->findById($id);
+        return $this->repo->findByIdWithItems($id);
     }
+
+    // public function getCategoryById($id)
+    // {
+    //     return $this->repo->findById($id);
+    // }
 }

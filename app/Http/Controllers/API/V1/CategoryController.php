@@ -40,7 +40,9 @@ class CategoryController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $category = $this->categoryService->findByIdWithItems($id);
+        return response()->json($category);
+        // return new CategoryResource(collect([$category]));
     }
 
     /**
