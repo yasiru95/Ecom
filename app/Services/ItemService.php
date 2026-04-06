@@ -10,34 +10,25 @@ class ItemService
     {
         $this->itemRepository = $itemRepository;
     }
-
-    public function createItem(array $data)
+    public function getCatItems(int $categoryId)
     {
-       DB::transaction(function ($data) {
-
-        $item = $this->itemRepository->createItem($data);
-        
-           
-       });
+        return $this->itemRepository->getCatItems($categoryId);
     }
 
-    // public function updateItem(int $id, array $data)
-    // {
-    //     return $this->itemRepository->updateItem($id, $data);
+    public function getItemMetaFields($categoryId, $itemId)
+    {
+        return $this->itemRepository->getItemMetaFields($categoryId, $itemId);
+    }
+
+    public function getItemMetaValues($item, $categoryMetaFieldId)
+    {
+        return $this->itemRepository->getItemMetaValues($item, $categoryMetaFieldId);
+    }
+
+        
+           
+    //    });
     // }
 
-    // public function deleteItem(int $id)
-    // {
-    //     return $this->itemRepository->deleteItem($id);
-    // }
-
-    // public function getItemById(int $id)
-    // {
-    //     return $this->itemRepository->getItemById($id);
-    // }
-
-    // public function getAllItems()
-    // {
-    //     return $this->itemRepository->getAllItems();
-    // }
+   
 }

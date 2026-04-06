@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Illuminate\Support\Facades\Log;
 
 class CategoryResource extends ResourceCollection
 {
@@ -16,6 +17,7 @@ class CategoryResource extends ResourceCollection
      */
     public function toArray(Request $request): array
     {
+        // Log::debug($this->collection);
         return [
             'api_meta' => [
                 'version' => self::API_VERSION,
@@ -24,14 +26,13 @@ class CategoryResource extends ResourceCollection
                 'author' => 'Yasiru',
                 'total' => $this->collection->count()
             ],
-            // 'data' => $this->collection
             'data' => $this->collection->map(function ($category) {
                 return [
                     'id' => $category->id,
                     'name' => $category->name,
                     'description' => $category->description,
-                    'cat_meta_fields_count' => $category->CategoryMetaField->count(),
-                    'cat_meta_fields' => $category->CategoryMetaField->map(function ($metaField) {
+                    'cat_meta_fields_count' => $category->CategoryMetaFields->count(),
+                    'cat_meta_fields' => $category->CategoryMetaFields->map(function ($metaField) {
                         return [
                             'id' => $metaField->id,
                             'name' => $metaField->name,

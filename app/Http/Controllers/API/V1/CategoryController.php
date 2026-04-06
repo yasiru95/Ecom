@@ -20,6 +20,12 @@ class CategoryController extends Controller
     /**
      * Display a listing of the resource.
      */
+    public function search($name)
+    {
+        $categories = $this->categoryService->searchByName($name);
+        return new CategoryResource($categories);
+    }
+
     public function index()
     {
         $categories = $this->categoryService->getAll_with_CategoryMetaField();
@@ -43,6 +49,23 @@ class CategoryController extends Controller
         $category = $this->categoryService->findByIdWithItems($id);
         return response()->json($category);
         // return new CategoryResource(collect([$category]));
+    }
+
+    public function getMetaFields($categoryId)
+    {
+        $metaFields = $this->categoryService->getCategoryMetaFields($categoryId);
+
+        return response()->json([
+            'api_version' => 'v1',
+            'api_meta' => [
+                'version' => 'v1',
+                'timestamp' => now()->toISOString(),
+                'status' => 'success',
+                'author' => 'Yasiru',
+                'total' => $metaFields->count()
+            ],
+            'data' => $metaFields
+        ]);
     }
 
     /**

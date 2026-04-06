@@ -10,6 +10,10 @@ class CategoryService
     {
         $this->repo = $repo;
     }
+    public function searchByName($name)
+    {
+        return $this->repo->searchByName($name);
+    }
 
     public function getAll_with_CategoryMetaField()
     {
@@ -20,8 +24,8 @@ class CategoryService
         return $this->repo->findByIdWithItems($id);
     }
 
-    // public function getCategoryById($id)
-    // {
-    //     return $this->repo->findById($id);
-    // }
+    public function getCategoryMetaFields($categoryId)
+    {
+        return $this->repo->getCategoryMetaFields($categoryId);
+    }
 }
