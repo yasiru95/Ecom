@@ -8,4 +8,5 @@ interface CategoryRepositoryInterface
     public function findByIdWithItems($id);
     public function searchByName($name);
     public function getCategoryMetaFields($categoryId);
+    public function createCategory(array $data);
 }

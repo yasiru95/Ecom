@@ -26,4 +26,14 @@ class CategoryRepository implements CategoryRepositoryInterface
     {
         return Category::with('CategoryMetaFields')->findOrFail($categoryId);
     }
+
+    public function createCategory(array $data)
+    {
+        return Category::create(
+            [
+                'name' => $data['name'],
+                'description' => $data['description'],
+            ]
+        );
+    }
 }

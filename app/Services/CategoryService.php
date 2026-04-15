@@ -28,4 +28,9 @@ class CategoryService
     {
         return $this->repo->getCategoryMetaFields($categoryId);
     }
+
+    public function createCategory(array $data)
+    {
+        return $this->repo->createCategory($data);
+    }
 }

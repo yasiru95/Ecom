@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CategoryRequest;
 use App\Http\Resources\CategoryCollection;
 use App\Http\Resources\CategoryResource;
 use App\Services\CategoryService;
@@ -17,9 +18,7 @@ class CategoryController extends Controller
     {
         $this->categoryService = $categoryService;
     }
-    /**
-     * Display a listing of the resource.
-     */
+ 
     public function search($name)
     {
         $categories = $this->categoryService->searchByName($name);
@@ -29,16 +28,27 @@ class CategoryController extends Controller
     public function index()
     {
         $categories = $this->categoryService->getAll_with_CategoryMetaField();
-        // return response()->json($categories);
         return new CategoryResource($categories);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CategoryRequest $request)
     {
-        //
+        // return response()->json('Store method is not implemented yet');
+        $validatedData = $request->validated();
+        $category = $this->categoryService->createCategory($validatedData);
+        return response()->json([
+            'api_version' => 'v1',
+            'api_meta' => [
+                'version' => 'v1',
+                'timestamp' => now()->toISOString(),
+                'status' => 'success',
+                'author' => 'Yasiru',
+            ],
+            'data' => $category
+        ], 201);
     }
 
     /**
