@@ -16,13 +16,13 @@ class ItemMetaFields extends Model
         'value',
     ];
 
-    public function item()
-    {
-        return $this->belongsTo(Item::class, 'item_id');
-    }
+    // public function item()
+    // {
+    //     return $this->belongsTo(Item::class, 'item_id');
+    // }
 
-    public function categoryMetaField()
-    {
-        return $this->belongsTo(CategoryMetaField::class, 'category_meta_field_id');
-    }
+    // public function categoryMetaField()
+    // {
+    //     return $this->belongsTo(CategoryMetaField::class, 'category_meta_field_id');
+    // }
 }

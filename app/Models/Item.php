@@ -24,10 +24,10 @@ class Item extends Model
         return $this->hasMany(ItemMetaFields::class);
     }
 
-    public function CategoryMetaFields()
-    {
-        return $this->hasManyThrough(CategoryMetaField::class, ItemMetaFields::class, 'item_id', 'id', 'id', 'category_meta_field_id');
-    }
+    // public function CategoryMetaFields()
+    // {
+    //     return $this->hasManyThrough(CategoryMetaField::class, ItemMetaFields::class, 'item_id', 'id', 'id', 'category_meta_field_id');
+    // }
 
     
 }

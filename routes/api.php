@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 Route::Post('/register', [AuthController::class, 'register']);
 Route::Post('/login', [AuthController::class, 'login']);
 
-Route::apiResource('categories', CategoryController::class);
+Route::apiResource('categories', CategoryController::class)->name('categories.index', 'getcategories');
 
 
 Route::get('/user', function (Request $request) {

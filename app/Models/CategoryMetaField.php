@@ -15,8 +15,8 @@ class CategoryMetaField extends Model
         'type',
     ];
 
-    public function itemMetaFields()
-    {
-        return $this->hasMany(ItemMetaFields::class, 'category_meta_field_id');
-    }
+    // public function itemMetaFields()
+    // {
+    //     return $this->hasMany(ItemMetaFields::class);
+    // }
 }
